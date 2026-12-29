@@ -12,6 +12,13 @@
 
 Golang http Server , SQLite example
 
+
+***
+* db-add
+```
+sqlite3 app.db < table.sql
+```
+
 ***
 * setup
 
@@ -22,11 +29,5 @@ go mod init task-api
 go mod tidy
 go build
 go run .
-```
-
-***
-* db-add
-```
-sqlite3 app.db < table.sql
 ```
 
