@@ -29,7 +29,10 @@ func Invoke(w http.ResponseWriter, r *http.Request) {
     err := json.NewDecoder(r.Body).Decode(&input)
     fmt.Printf("sql=%s\n", input.Sql)
 
-    result, err := db.DB.Exec(input.Sql)
+    replaced := strings.ReplaceAll(input.Sql, "<br>", "\n")
+	fmt.Println(replaced)
+
+    result, err := db.DB.Exec(replaced)
     if err != nil {
         http.Error(w, err.Error(), http.StatusInternalServerError)
         return
